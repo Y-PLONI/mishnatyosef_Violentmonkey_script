@@ -120,6 +120,51 @@
             margin-bottom: 6px !important;
         }
 
+        /* ===================== נושא 1: יפוי ומירכוז ההתראות ===================== */
+        /* מיכל ההתראות: לא נמתח על כל הרוחב, אלא ממורכז במרכז העליון */
+        .sticky.top-20.w-full {
+            width: auto !important;
+            max-width: 480px !important;
+            left: 50% !important;
+            right: auto !important;
+            transform: translateX(-50%) !important;
+            align-items: center !important;
+        }
+
+        /* כרטיס ההתראה הבודד: פינות מעוגלות, צל רך, אנימציית כניסה */
+        .sticky.top-20.w-full > div[data-v-b4978120] {
+            width: 100% !important;
+            max-width: 480px !important;
+            padding: 16px 48px 16px 16px !important;   /* מקום לכפתור ה-X משמאל */
+            border-radius: 14px !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .18), 0 2px 8px rgba(0, 0, 0, .12) !important;
+            border: 1px solid rgba(0, 0, 0, .06) !important;
+            animation: my-toast-in .28s cubic-bezier(.21, 1.02, .73, 1) both !important;
+        }
+
+        @keyframes my-toast-in {
+            from { opacity: 0; transform: translateY(-14px) scale(.96); }
+            to   { opacity: 1; transform: translateY(0)     scale(1);   }
+        }
+
+        /* ============ נושא 2: החזרת סיכום המחיר כשהסרגל מכווץ ============ */
+        /* כשהסרגל מכווץ — להציג תמיד את גרסת הסיכום הקומפקטית, ללא תלות בגובה המסך */
+        #cart.cart-collapsed .show-only-short-screen {
+            visibility: visible !important;
+        }
+        #cart.cart-collapsed .hide-on-short-screen {
+            display: none !important;
+        }
+
+        /* לוודא שהשורה שמכילה את הסיכום הקומפקטי גלויה ומיושרת למרכז במצב מכווץ */
+        #cart.cart-collapsed .border-t.border-grays-400 {
+            display: flex !important;
+            justify-content: center !important;
+            text-align: center !important;
+            padding-left: 4px !important;
+            padding-right: 4px !important;
+        }
+
         `);
 
     const observer = new MutationObserver(() => {
